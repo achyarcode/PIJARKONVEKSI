@@ -49,6 +49,8 @@ Aset visual (logo, foto produk/galeri, warna brand, font) tetap perlu dilengkapi
 - `docs/` — dokumentasi.
 
 ## Menjalankan proyek
+Ringkasan cepat di bawah. Untuk setup lengkap di mesin/laptop baru (clone, Node, MySQL, `.env`, migration, troubleshooting) lihat **`docs/DEV_SETUP.md`**.
+
 1. `npm install`
 2. Salin `.env.example` ke `.env`, isi `DATABASE_URL` (MySQL/MariaDB) dan `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
 3. `npm run db:generate`
