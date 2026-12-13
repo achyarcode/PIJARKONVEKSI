@@ -1,0 +1,44 @@
+{
+  "name": "pijar-konveksi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Website company profile & katalog PIJAR KONVEKSI",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w @pijar/api\" \"npm run dev -w @pijar/web\"",
+    "build": "npm run build -w @pijar/api && npm run build -w @pijar/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc -p prisma/tsconfig.json && npm run typecheck -w @pijar/api && npm run typecheck -w @pijar/web",
+    "test": "npm run test -w @pijar/api && npm run test -w @pijar/web",
+    "sitemap": "tsx scripts/generate-sitemap.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:studio": "prisma studio"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.33.0",
+    "bcryptjs": "^3.0.2",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.33.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "prettier": "^3.6.2",
+    "prisma": "^6.14.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.39.0",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "prisma@6.19.3": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true
+  }
+}
